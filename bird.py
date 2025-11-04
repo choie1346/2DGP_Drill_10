@@ -37,10 +37,20 @@ class Bird:
         self.prev_frame = self.frame_x
 
         self.x += self.dir * FLY_SPEED_PPS * game_framework.frame_time
+
+        if self.x >= 960:
+            self.dir = -1
+
+        if self.x <= 40:
+            self.dir = 1
         #self.state_machine.update()
 
 
 
     def draw(self):
-        self.image.clip_composite_draw(int(self.frame_x) * 180, self.frame_y * 170, 180, 170, 0, '', self.x, self.y, 80, 80)
-        print(f'{int(self.frame_x)}-{self.frame_y}')
+        if self.dir == 1:
+            self.image.clip_composite_draw(int(self.frame_x) * 180, self.frame_y * 170, 180, 170, 0, '', self.x, self.y, 80, 80)
+        else:
+            self.image.clip_composite_draw(int(self.frame_x) * 180, self.frame_y * 170, 180, 170, 0, 'h', self.x, self.y, 80, 80)
+
+        #print(f'{int(self.frame_x)}-{self.frame_y}')
