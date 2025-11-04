@@ -1,6 +1,7 @@
 from pico2d import *
 from state_machine import StateMachine
 import game_framework
+from random import randint
 
 # bird speed
 PIXEL_PER_METER = (10.0 / 0.3) # 10 pixel 30 cm
@@ -17,11 +18,16 @@ FRAMES_PER_ACTION_X = 5
 
 class Bird:
     def __init__(self):
-        self.x, self.y = 400, 300
+        self.x = randint(100, 900)
+        self.y = randint(300, 500)
         self.image = load_image('bird_animation.png')
         self.frame_x = 0
         self.frame_y = 2
-        self.dir = 1
+        self.dir = randint(0, 1)
+        if self.dir == 0:
+            self.dir = -1
+        else:
+            self.dir = 1
         self.prev_frame = 0
 
 
