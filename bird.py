@@ -3,7 +3,11 @@ from state_machine import StateMachine
 import game_framework
 
 # bird speed
-
+PIXEL_PER_METER = (10.0 / 0.3) # 10 pixel 30 cm
+FLY_SPEED_KMPH = 20.0 # Km / Hour
+FLY_SPEED_MPM = (FLY_SPEED_KMPH * 1000.0 / 60.0)
+FLY_SPEED_MPS = (FLY_SPEED_MPM / 60.0)
+FLY_SPEED_PPS = (FLY_SPEED_MPS * PIXEL_PER_METER)
 
 # bird action speed
 TIME_PER_ACTION = 0.3
@@ -17,6 +21,7 @@ class Bird:
         self.image = load_image('bird_animation.png')
         self.frame_x = 0
         self.frame_y = 2
+        self.dir = 1
         self.prev_frame = 0
 
 
@@ -30,6 +35,8 @@ class Bird:
             self.frame_x, self.frame_y = 0, 2
 
         self.prev_frame = self.frame_x
+
+        self.x += self.dir * FLY_SPEED_PPS * game_framework.frame_time
         #self.state_machine.update()
 
 
